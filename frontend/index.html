@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1 Telekom – Voice Bot</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-a1">A1</span>
+        <span class="logo-text">Telekom Austria</span>
+      </div>
+      <div class="header-subtitle">Digitale Sprachassistentin</div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Chat window -->
+    <section class="chat-container" id="chatContainer" aria-live="polite" aria-label="Gesprächsverlauf">
+      <!-- Messages injected by JS -->
+    </section>
+
+    <!-- Voice controls -->
+    <section class="controls">
+      <!-- Status badge -->
+      <div class="status-badge" id="statusBadge">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Verbinde…</span>
+      </div>
+
+      <!-- Mic button -->
+      <button
+        class="mic-btn"
+        id="micBtn"
+        aria-label="Mikrofon – halten zum Sprechen"
+        disabled
+      >
+        <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+        <span class="mic-label" id="micLabel">Sprechen</span>
+      </button>
+
+      <!-- Text fallback -->
+      <div class="text-input-row">
+        <input
+          type="text"
+          class="text-input"
+          id="textInput"
+          placeholder="Oder tippen Sie hier…"
+          autocomplete="off"
+          disabled
+        />
+        <button class="send-btn" id="sendBtn" disabled aria-label="Senden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Voice toggle -->
+      <label class="voice-toggle" for="voiceOutput">
+        <input type="checkbox" id="voiceOutput" checked />
+        <span>Bot-Antworten vorlesen</span>
+      </label>
+    </section>
+  </main>
+
+  <!-- Session state debug panel (hidden by default, toggle with ?debug=1) -->
+  <aside class="debug-panel" id="debugPanel" hidden>
+    <h3>Session State</h3>
+    <pre id="debugContent">–</pre>
+    <button id="refreshDebug">Aktualisieren</button>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
